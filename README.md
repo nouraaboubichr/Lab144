@@ -58,14 +58,8 @@ docker run --rm -p 8080:8080 OWNER/myapp:latest
 ```
 Pour GHCR, utiliser ghcr.io/owner/nom-du-depot:latest. S'authentifier si le package est privé.
 Utiliser un SHA pour un déploiement reproductible.
+<img width="296" height="84" alt="image" src="https://github.com/user-attachments/assets/39ca6cc5-7886-46a8-868a-aca4c68315dc" />
+<img width="296" height="157" alt="image" src="https://github.com/user-attachments/assets/3024fc4f-fa7c-49d4-a054-e55184a3044b" />
 
-## 6. Vérifications hors pipeline
-Le dossier local contient uniquement des vérifications complémentaires (Java standard et analyse statique YAML).
-```bash
-mkdir -p local/classes
-javac -d local/classes src/main/java/com/example/demo/Greeting.java local/LocalCheck.java
-java -cp local/classes LocalCheck
-python -m pip install pyyaml
-python local/check_workflow.py
-```
-Les scénarios du script Python sont une simulation des dépendances, pas des exécutions GitHub Actions. Maven, Spring Boot, SonarQube, Docker et les services GitHub ne sont pas exécutés dans l'environnement de création du ZIP. Aucune image n'a été publiée.
+
+
